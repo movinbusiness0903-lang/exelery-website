@@ -13,3 +13,23 @@ include:
   - .well-known
   - _expo
   - dev/_expo
+
+# Arbeitsdateien NICHT veroeffentlichen (Security-Audit 05.12.2026, W2). Bis
+# dahin waren alle Pruef- und Bauskripte, README, Stand- und Commit-Notizen
+# unter exelery.de/<datei> abrufbar -- keine Geheimnisse, aber interne Notizen.
+# Lokal bleiben sie, wo sie sind; nur Jekyll laesst sie beim Bauen weg.
+# ⚠️ `exclude` ersetzt Jekylls eigene Liste, darum stehen deren wichtige
+# Eintraege (node_modules, Gemfile, vendor) hier mit drin.
+# media/fonts/*.txt (OFL-Lizenzen) bleiben bewusst oeffentlich.
+exclude:
+  - "*.mjs"
+  - "*.py"
+  - "*.sh"
+  - README.md
+  - "STAND-*.md"
+  - "commit-*.txt"
+  - media/store-arbeit
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - vendor
