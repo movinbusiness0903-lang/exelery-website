@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://jedsuqylwgbyuuvyypdm.supabase.co">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06090F">
+<title>E-Mail bestätigt – Exelery</title>
+
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Deine E-Mail-Adresse ist bestätigt. Von hier geht es zurück in die Exelery-App.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/bestaetigt/bestaetigt.css">
+</head>
+<body>
+
+<div class="kulisse" aria-hidden="true"></div>
+
+<a class="kopf" href="/" aria-label="Exelery Startseite">
+  <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6FFFD0"/>
+        <stop offset="1" stop-color="#0DF2A3"/>
+      </linearGradient>
+    </defs>
+    <path d="M30 24 L58 50 L30 76" stroke="url(#mint)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 24 L80 50 L52 76" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  </svg>
+  <span class="wortmarke">EXELERY</span>
+</a>
+
+<main class="karte">
+  <div id="gut">
+    <div class="siegel" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle class="ring" cx="32" cy="32" r="27" stroke="#0DF2A3" stroke-width="3"
+                stroke-linecap="round" transform="rotate(-90 32 32)"/>
+        <path class="haken" d="M21 33 L28.8 40.8 L43.5 24.5" stroke="#0DF2A3" stroke-width="4"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="marke">E-Mail bestätigt</p>
+    <h1 id="gutTitel">Du bist <span class="glanz">drin.</span></h1>
+    <p class="text" id="gutText">Deine E-Mail-Adresse ist bestätigt. Zurück in der App bist du direkt
+       angemeldet, ohne noch einmal ein Passwort einzutippen.</p>
+    <button class="knopf" id="zurueck" type="button">Weiter zu Exelery</button>
+  </div>
+
+  <div id="schlecht" class="verborgen">
+    <div class="siegel ruhig" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#A7B3C6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="15"/>
+        <path d="M32 23.5 V32 L37.5 35.5"/>
+      </svg>
+    </div>
+    <p class="marke ruhig">Link abgelaufen</p>
+    <h1>Der Link ist abgelaufen.</h1>
+    <p class="text" id="schlechtText">Bestätigungslinks gelten 24&nbsp;Stunden. Öffne Exelery und fordere
+       einen neuen an. Dein Konto ist noch da.</p>
+    <button class="knopf" id="zurueck2" type="button">Exelery öffnen</button>
+  </div>
+
+  <p class="hinweis" id="hinweis">Öffnet sich die App nicht? Starte Exelery von Hand, die
+     Bestätigung gilt trotzdem.</p>
+</main>
+
+<script>
+(function () {
+  var query = window.location.search ? window.location.search.substring(1) : '';
+  var fragment = window.location.hash ? window.location.hash.substring(1) : '';
+
+  var ausQuery = new URLSearchParams(query);
+  var ausFragment = new URLSearchParams(fragment);
+
+  function wert(name) {
+    return ausFragment.get(name) || ausQuery.get(name);
+  }
+
+  var hatCode = !!wert('code');
+  var hatTokens = !!wert('access_token') && !!wert('refresh_token');
+  var fehler = wert('error') || wert('error_description');
+
+  var zuruecksetzen =
+    wert('modus') === 'neues-passwort' || wert('type') === 'recovery';
+
+  if (zuruecksetzen) {
+    document.getElementById('gutTitel').textContent = 'Fast geschafft.';
+    document.getElementById('gutText').textContent =
+      'Zur\u00fcck in der App w\u00e4hlst du dein neues Passwort. Danach meldest '
+      + 'du dich einmal damit an.';
+    document.getElementById('zurueck').textContent = 'Neues Passwort w\u00e4hlen';
+    document.getElementById('schlechtText').textContent =
+      'Links zum Zur\u00fccksetzen gelten 24 Stunden. \u00d6ffne Exelery, tippe auf '
+      + '\u201ePasswort vergessen?\u201c und fordere einen neuen an.';
+  }
+
+  if (fehler || (!hatCode && !hatTokens)) {
+    document.getElementById('gut').classList.add('verborgen');
+    document.getElementById('schlecht').classList.remove('verborgen');
+  }
+
+  var ziel = 'exelery://auth/callback'
+    + (query ? '?' + query : '')
+    + (fragment ? '#' + fragment : '');
+
+  function oeffnen() {
+    window.location.href = ziel;
+    setTimeout(function () {
+      document.getElementById('hinweis').textContent =
+        'Nichts passiert? Dann ist Exelery auf diesem Gerät nicht installiert. '
+        + 'Öffne den Link auf dem Handy, auf dem die App liegt.';
+    }, 1500);
+  }
+
+  var b1 = document.getElementById('zurueck');
+  var b2 = document.getElementById('zurueck2');
+  if (b1) b1.addEventListener('click', oeffnen);
+  if (b2) b2.addEventListener('click', oeffnen);
+
+})();
+</script>
+
+<footer>
+  <a href="/impressum/">Impressum</a>
+  <span aria-hidden="true"> · </span>
+  <a href="/datenschutz/">Datenschutz</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+include:
+  - .well-known
+  - _expo
+  - dev/_expo
+
+exclude:
+  - "*.mjs"
+  - "*.py"
+  - "*.sh"
+  - README.md
+  - "STAND-*.md"
+  - "commit-*.txt"
+  - media/store-arbeit
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - vendor
