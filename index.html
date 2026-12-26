@@ -992,6 +992,17 @@
       else if (window.performance && performance.navigation && performance.navigation.type === 1) ankunft = 'reload';
       else if (window.performance && performance.navigation && performance.navigation.type === 2) ankunft = 'back_forward';
     } catch (e) {}
+    var loslassen = function () {};
+    function stand() {
+      try { return window.history.state || {}; } catch (e) { return {}; }
+    }
+    function eintragen(neu, zusaetzlich) {
+      var pfad = window.location.pathname + window.location.search;
+      try {
+        if (zusaetzlich) window.history.pushState(neu, '', pfad);
+        else window.history.replaceState(neu, '', pfad);
+      } catch (e) {}
+    }
     function obenHalten() {
       var halten = true;
       function yJetzt() { return window.scrollY || window.pageYOffset || 0; }
@@ -1002,11 +1013,11 @@
         window.scrollTo(0, 0);
         wurzel.scrollBehavior = '';
       }
-      function loslassen() {
+      loslassen = function () {
         if (!halten) return;
         halten = false;
         window.removeEventListener('scroll', zurueck);
-      }
+      };
       window.addEventListener('scroll', zurueck);
       ['wheel', 'touchstart', 'keydown', 'mousedown', 'pointerdown'].forEach(function (typ) {
         window.addEventListener(typ, loslassen, { passive: true });
@@ -1021,6 +1032,7 @@
       });
       zurueck();
     }
+    var vomLinkZurueck = ankunft === 'back_forward' && stand().weg === 1;
     var sprungBeimLaden = false;
 
     ['warteliste', 'app'].forEach(function (id) {
@@ -1029,19 +1041,33 @@
       Array.prototype.forEach.call(document.querySelectorAll('a[href="#' + id + '"]'), function (a) {
         a.addEventListener('click', function (ev) {
           ev.preventDefault();
+          loslassen();
           abgebrochen = false;
-          if (window.location.hash !== '#' + id && window.history && window.history.pushState) {
-            window.history.pushState(null, '', '#' + id);
-          }
+          if (stand().ziel !== id) eintragen({ ziel: id }, true);
           springen(ziel, 0);
         });
       });
-      if (window.location.hash === '#' + id && ankunft === 'navigate') {
+      if (window.location.hash === '#' + id && ankunft === 'navigate' && document.referrer) {
         sprungBeimLaden = true;
-        window.addEventListener('load', function () { abgebrochen = false; springen(ziel, 2); });
+        window.addEventListener('load', function () { eintragen(null, false); abgebrochen = false; springen(ziel, 2); });
       }
     });
-    if (!sprungBeimLaden && ankunft !== 'back_forward') obenHalten();
+    if (!sprungBeimLaden && !vomLinkZurueck) {
+      if (/^#(warteliste|app)$/.test(window.location.hash) || stand().ziel) eintragen(null, false);
+      obenHalten();
+    }
+
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if ((a.target && a.target !== '_self') || !/^https?:$/.test(a.protocol)) return;
+      if (a.host === window.location.host && a.pathname === window.location.pathname) return;
+      eintragen({ ziel: stand().ziel, weg: 1 }, false);
+    });
+    window.addEventListener('pageshow', function () {
+      var s = stand();
+      if (s.weg) eintragen(s.ziel ? { ziel: s.ziel } : null, false);
+    });
   })();
 
   var jobs = [];
