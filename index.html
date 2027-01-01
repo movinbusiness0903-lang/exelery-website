@@ -519,7 +519,7 @@
   }
 </style>
 <link rel="stylesheet" href="bildansicht.css">
-<link rel="stylesheet" href="coach.css">
+<link rel="stylesheet" href="coach-2.css">
 </head>
 <body>
 
@@ -723,7 +723,7 @@
   <section class="coach" id="coach" aria-labelledby="coachTitel">
     <div class="c-szene" id="coachSzene">
       <div class="c-buehne">
-        <div class="c-rauch" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="media/coach/stroemung-hoch-1200.webp 1200w, media/coach/stroemung-hoch-1745.webp 1745w" sizes="max(100vw,75vh)" width="1200" height="1760"><img data-c="rauch" src="media/coach/stroemung-2560.webp" srcset="media/coach/stroemung-1920.webp 1920w, media/coach/stroemung-2560.webp 2560w, media/coach/stroemung-3840.webp 3840w" sizes="max(100vw,165vh)" alt="" width="1920" height="1280" loading="lazy" decoding="async"></picture><i data-c="nacht"></i></div>
+        <div class="c-rauch" aria-hidden="true"><div class="c-lage" data-c="rauch"><picture><source media="(max-width:900px)" srcset="media/coach/stroemung-hoch-1200.webp 1200w, media/coach/stroemung-hoch-1745.webp 1745w" sizes="max(100vw,75vh)" width="1200" height="1760"><img data-c="rauchbild" src="media/coach/stroemung-2560.webp" srcset="media/coach/stroemung-1920.webp 1920w, media/coach/stroemung-2560.webp 2560w, media/coach/stroemung-3840.webp 3840w" sizes="max(100vw,165vh)" alt="" width="1920" height="1280" loading="lazy" decoding="async"></picture></div><i data-c="nacht"></i><div class="c-lage c-fertig" data-c="fertig"></div></div>
         <i class="c-schatten" data-c="schatten" aria-hidden="true"></i>
         <div class="c-kopf" data-c="kopf">
           <h2 class="c-titel" id="coachTitel"><span data-c="wort1">Frag</span> <span data-c="wort2">einfach.</span></h2>
@@ -736,7 +736,7 @@
         <div class="c-raum" data-c="raum">
           <canvas class="c-wende" data-c="wende" role="img" aria-label="Karte von Exelery Ultra"></canvas>
           <div class="c-handy" data-c="handy" role="group" aria-label="Beispiel für ein Gespräch mit dem Coach">
-            <i class="c-dicke" style="transform:translateZ(-7px)"></i><i class="c-dicke" style="transform:translateZ(-14px)"></i><i class="c-dicke" style="transform:translateZ(-21px)"></i><i class="c-dicke" style="transform:translateZ(-28px)"></i><i class="c-dicke" style="transform:translateZ(-35px)"></i>
+            <i class="c-dicke" style="transform:translateZ(-35px)"></i>
             <div class="c-glas">
               <span class="c-uhr" aria-hidden="true">9:41</span>
               <div class="c-leiste">
@@ -1310,6 +1310,6 @@
 })();
 </script>
 <script src="bildansicht.js" defer></script>
-<script src="coach.js" defer></script>
+<script src="coach-2.js" defer></script>
 </body>
 </html>
