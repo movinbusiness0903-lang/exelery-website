@@ -54,14 +54,21 @@
     var nr = ++ladeNr;
     var klein = img.currentSrc || img.src;
     var ziel = grosseQuelle(img.getAttribute('src'));
-    gross.src = klein;
+    var mitRahmen = /-geraet(-1290)?\.webp/.test(klein);
+    ansicht.classList.toggle('laedt', mitRahmen);
+    if (mitRahmen) gross.removeAttribute('src'); else gross.src = klein;
     gross.alt = img.alt || '';
     gross.className = /abzeichen\.webp$/.test(img.getAttribute('src')) && !/-geraet|-pm/.test(img.getAttribute('src')) ? 'ba-rund' : '';
     gross.dataset.quelle = ziel;
     if (ziel !== klein) {
       var vorlader = new Image();
       vorlader.decoding = 'async';
-      vorlader.onload = function () { if (nr === ladeNr) gross.src = ziel; };
+      vorlader.onload = function () {
+        if (nr !== ladeNr) return;
+        gross.src = ziel;
+        if (mitRahmen) requestAnimationFrame(function () { requestAnimationFrame(function () { if (nr === ladeNr) ansicht.classList.remove('laedt'); }); });
+      };
+      vorlader.onerror = function () { if (nr === ladeNr && mitRahmen) { gross.src = klein; ansicht.classList.remove('laedt'); } };
       vorlader.src = ziel;
     }
     vorher = document.activeElement;
@@ -99,6 +106,7 @@
   document.addEventListener('pointerdown', function (e) {
     var img = bildFuer(e.target, e.clientX, e.clientY);
     if (!img || e.button > 0) { start = null; return; }
+    if (/-geraet\.webp$/.test(img.getAttribute('src'))) { var vorab = new Image(); vorab.src = grosseQuelle(img.getAttribute('src')); }
     start = { img: img, x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, gerollt: false,
       sy: window.scrollY || window.pageYOffset || 0 };
   }, true);

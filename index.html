@@ -269,7 +269,7 @@
   .wl-note{margin-top:10px;color:var(--muted);font-size:.8em;}
   .wl-note a{color:var(--mint);text-decoration:underline;text-underline-offset:2px;}
 
-  .phone-scene{height:520vh;position:relative;background:var(--bg);}
+  .phone-scene{height:430vh;position:relative;background:var(--bg);}
   .phone-sticky{
     position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
     display:flex;align-items:center;
@@ -380,81 +380,7 @@
     color:var(--text-weich);max-width:27em;margin:0 0 4px;
   }
 
-  .coach .chapter-bg{min-height:0;}
-  .coach .chapter-head{padding-top:132px;padding-bottom:38px;}
-  .coach .chapter-body{padding-top:0;}
-  .chapter-text p.coach-tarif{
-    margin-top:26px;font-size:.88em;color:var(--muted);max-width:27em;
-    padding-left:14px;border-left:2px solid var(--mint);
-  }
-  .chat{
-    width:min(420px,92vw);margin:0 auto;
-    background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);
-    border:1px solid var(--line-strong);border-radius:22px;
-    padding:18px 18px 20px;
-    box-shadow:0 30px 70px rgba(0,0,0,.5);
-  }
-  .chat-kopf{
-    display:flex;align-items:center;gap:9px;
-    padding-bottom:13px;margin-bottom:15px;
-    border-bottom:1px solid var(--line);
-    font-family:var(--font-head);font-weight:700;
-    letter-spacing:.14em;text-transform:uppercase;font-size:.72em;
-    color:var(--muted);
-  }
-  .chat-lauf{display:flex;flex-direction:column;gap:12px;min-height:268px;}
-  .blase{
-    max-width:86%;padding:12px 15px;border-radius:16px;
-    font-size:.97em;line-height:1.55;
-  }
-  .blase.ich{
-    align-self:flex-end;background:var(--mint-soft);
-    border:1px solid rgba(13,242,163,.28);color:var(--text);
-    border-bottom-right-radius:5px;
-  }
-  .blase.er{
-    align-self:flex-start;background:rgba(255,255,255,.045);
-    border:1px solid var(--line);color:var(--text);
-    border-bottom-left-radius:5px;
-  }
-  .blase.denkt{
-    align-self:flex-start;display:flex;gap:5px;align-items:center;
-    background:rgba(255,255,255,.045);border:1px solid var(--line);
-    padding:14px 16px;border-bottom-left-radius:5px;
-  }
-  .blase.denkt span{
-    width:7px;height:7px;border-radius:50%;background:var(--muted);
-    animation:denkt 1.25s ease-in-out infinite;
-  }
-  .blase.denkt span:nth-child(2){animation-delay:.16s;}
-  .blase.denkt span:nth-child(3){animation-delay:.32s;}
-  @keyframes denkt{
-    0%,70%,100%{opacity:.28;transform:translateY(0);}
-    35%{opacity:1;transform:translateY(-3px);}
-  }
-  .cursor{
-    display:inline-block;width:2px;height:1em;vertical-align:-.15em;
-    margin-left:1px;background:var(--mint);
-    animation:blinkt 1s step-end infinite;
-  }
-  @keyframes blinkt{0%,100%{opacity:1;}50%{opacity:0;}}
-  .chat-pillen{
-    display:flex;flex-wrap:wrap;gap:8px;
-    margin-top:16px;padding-top:15px;border-top:1px solid var(--line);
-  }
-  .pille{
-    font-size:.84em;padding:7px 13px;border-radius:999px;
-    border:1px solid rgba(13,242,163,.3);color:var(--mint);
-    background:rgba(13,242,163,.07);
-    opacity:0;transform:translateY(6px);
-    animation:pilleRein .45s ease forwards;
-  }
-  @keyframes pilleRein{to{opacity:1;transform:translateY(0);}}
-  @media(prefers-reduced-motion:reduce){
-    .blase.denkt{display:none !important;}
-    .cursor{display:none;}
-    .pille{opacity:1;transform:none;animation:none;}
-  }
+  @keyframes denkt{0%,70%,100%{opacity:.28;transform:translateY(0);}35%{opacity:1;transform:translateY(-3px);}}
   .chapter-text ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
   .chapter-text li{display:flex;gap:12px;align-items:flex-start;color:var(--text);font-size:1em;}
   .chapter-text li svg{flex:none;margin-top:4px;}
@@ -522,7 +448,7 @@
     .phone-step p{max-width:100%;}
     .phone-stage{justify-self:center;order:1;}
     .phone-device{width:min(230px,58vw);}
-    .phone-scene{height:460vh;}
+    .phone-scene{height:410vh;}
     header.nav{
       background:rgba(16,22,34,.92);
       backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -593,6 +519,7 @@
   }
 </style>
 <link rel="stylesheet" href="bildansicht.css">
+<link rel="stylesheet" href="coach.css">
 </head>
 <body>
 
@@ -793,43 +720,120 @@
     </div>
   </section>
 
-  <section class="chapter coach rechts" id="coach">
-    <div class="chapter-bg">
-      <div class="bg-shade"></div>
-      <div class="chapter-head wrap">
-        <p class="eyebrow">Dein KI-Coach</p>
-        <h2>Frag einfach.</h2>
-      </div>
-    </div>
-    <div class="chapter-body wrap">
-      <div class="chapter-cols flip">
-        <div class="chapter-text">
-          <p>Der Coach kennt deine Zahlen – weil er sie nachschlägt, nicht schätzt. Er antwortet in zwei, drei Sätzen und sagt dir, wenn etwas nicht in deinen Daten steht.</p>
-          <ul>
-            <li><svg width="16" height="16" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M30 24 L58 50 L30 76" stroke="#0DF2A3" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Jede Zahl aus deinen eigenen Einträgen</li>
-            <li><svg width="16" height="16" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M30 24 L58 50 L30 76" stroke="#0DF2A3" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Keine erfundenen Werte – lieber ein ehrliches „weiß ich nicht"</li>
-            <li><svg width="16" height="16" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M30 24 L58 50 L30 76" stroke="#0DF2A3" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Er schlägt vor, du entscheidest</li>
-          </ul>
-          <p class="coach-tarif">Der Coach-Chat gehört zu Exelery&nbsp;Ultra.</p>
+  <section class="coach" id="coach" aria-labelledby="coachTitel">
+    <div class="c-szene" id="coachSzene">
+      <div class="c-buehne">
+        <div class="c-rauch" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="media/coach/stroemung-hoch-1200.webp 1200w, media/coach/stroemung-hoch-1745.webp 1745w" sizes="max(100vw,75vh)" width="1200" height="1760"><img data-c="rauch" src="media/coach/stroemung-2560.webp" srcset="media/coach/stroemung-1920.webp 1920w, media/coach/stroemung-2560.webp 2560w, media/coach/stroemung-3840.webp 3840w" sizes="max(100vw,165vh)" alt="" width="1920" height="1280" loading="lazy" decoding="async"></picture><i data-c="nacht"></i></div>
+        <i class="c-schatten" data-c="schatten" aria-hidden="true"></i>
+        <div class="c-kopf" data-c="kopf">
+          <h2 class="c-titel" id="coachTitel"><span data-c="wort1">Frag</span> <span data-c="wort2">einfach.</span></h2>
+          <p class="c-unter" data-c="unter">Dein KI-Coach. <b>Nur in Ultra.</b></p>
         </div>
-        <div class="shot">
-          <div class="chat" id="coachChat" aria-label="Beispiel für ein Gespräch mit dem Coach">
-            <div class="chat-kopf">
-              <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                <path d="M30 24 L58 50 L30 76" stroke="#0DF2A3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M52 24 L80 50 L52 76" stroke="#94A3B8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Coach</span>
+        <div class="c-saetze">
+          <p class="c-satz" data-c="satz1"><span>Dein Coach</span> <b>kennt deine Zahlen.</b></p>
+          <p class="c-satz" data-c="satz2"><span>Er schlägt vor.</span> <b>Du entscheidest.</b></p>
+        </div>
+        <div class="c-raum" data-c="raum">
+          <canvas class="c-wende" data-c="wende" role="img" aria-label="Karte von Exelery Ultra"></canvas>
+          <div class="c-handy" data-c="handy" role="group" aria-label="Beispiel für ein Gespräch mit dem Coach">
+            <i class="c-dicke" style="transform:translateZ(-7px)"></i><i class="c-dicke" style="transform:translateZ(-14px)"></i><i class="c-dicke" style="transform:translateZ(-21px)"></i><i class="c-dicke" style="transform:translateZ(-28px)"></i><i class="c-dicke" style="transform:translateZ(-35px)"></i>
+            <div class="c-glas">
+              <span class="c-uhr" aria-hidden="true">9:41</span>
+              <div class="c-leiste">
+                <svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="1.9em" height="1.9em" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M26 22 L54 50 L26 78" stroke="#0DF2A3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22 L78 50 L50 78" stroke="#E2E8F0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Exelery Coach</span><span class="c-ki">KI</span>
+              </div>
+              <div class="c-denkt" data-c="denkt" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="c-antwort">
+                <p data-c="zeile1">Dir fehlen heute noch <strong>68 g Protein</strong>,<br>und <strong>960 kcal</strong> sind frei.</p>
+                <p data-c="zeile2">Das passt gut: 200 g Lachs, 300 g<br>Kartoffeln und Brokkoli. Das sind<br>rund 700 kcal und 52 g Protein.</p>
+              </div>
+              <div class="c-pillen" data-c="pillen" aria-hidden="true"><span>Wochenauswertung erstellen</span><span>Was esse ich vor dem Training?</span></div>
+              <div class="c-eingabe" data-c="eingabe" aria-hidden="true">
+                <div class="c-feld">Frag mich etwas …</div>
+                <div class="c-senden"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="#04120C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="c-hinweis">Die KI macht Fehler.</div>
+              </div>
             </div>
-            <div class="chat-lauf">
-              <div class="blase ich" data-rolle="frage"><span class="tipp"></span><i class="cursor" aria-hidden="true"></i></div>
-              <div class="blase denkt" data-rolle="denkt" hidden><span></span><span></span><span></span></div>
-              <div class="blase er" data-rolle="antwort" hidden><span class="tipp"></span></div>
+            <img class="c-rahmen" src="media/coach/rahmen.webp" alt="" width="759" height="1504" loading="lazy">
+            <p class="c-blase" style="top:9.1em" data-c="frage">Ich hab heute noch Kalorien übrig. Was passt?</p>
+            <div class="c-vorschlag" data-c="vorschlag">
+              <strong><svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v7a2.5 2.5 0 0 1-5 0V3M4.500 3v18M17 3c-2.500 1.500-3.500 4.500-3.500 7.500 0 2 1 3 3.500 3V21" stroke="#0DF2A3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Ins Tagebuch eintragen</strong>
+              <p data-c="idee">Lachs, Kartoffeln, Brokkoli · 700 kcal</p>
+              <div class="c-wahl"><button type="button" class="c-ja" data-c="ja">Übernehmen</button><button type="button" class="c-nein" data-c="nein">Verwerfen</button></div>
             </div>
-            <div class="chat-pillen" data-rolle="pillen" hidden></div>
+          </div>
+          <div class="c-karte c-woche" data-c="woche">
+            <h3>Diese Woche</h3>
+            <p>3 von 4 Einheiten</p>
+            <div class="c-tage" aria-hidden="true"><span class="da">M</span><span class="da">D</span><span>M</span><span class="da">D</span><span>F</span><span class="offen">S</span><span>S</span></div>
+          </div>
+          <div class="c-karte c-gewicht" data-c="gewicht">
+            <h3>Gewicht</h3>
+            <p>82,4 kg</p>
+            <svg viewBox="0 0 120 38" fill="none" aria-hidden="true"><path d="M3 5 L19 10 L35 12 L51 20 L68 17 L84 24 L101 29 L116 32" stroke="#0DF2A3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116" cy="32" r="4.200" fill="#0DF2A3"/></svg>
+          </div>
+          <div class="c-karte c-tag" data-c="tag">
+            <h3>Tagesziel</h3>
+            <div class="c-tag-innen">
+              <div class="c-ring">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bahn" cx="50" cy="50" r="42"/><circle class="wert" data-c="ring" cx="50" cy="50" r="42"/></svg>
+                <div><b class="c-treffer" data-c="kcal">1.490</b><small>kcal</small><small>von 2.450</small></div>
+              </div>
+              <div class="c-balken">
+                <div>Protein<b class="c-treffer"><span data-c="g0">97</span> / 165 g</b><i data-c="b0" style="--f:#4C8DFF;--w:.588"></i></div>
+                <div>Kohlenhydrate<b><span data-c="g1">178</span> / 280 g</b><i data-c="b1" style="--f:#FF5D67;--w:.636"></i></div>
+                <div>Fett<b><span data-c="g2">42</span> / 75 g</b><i data-c="b2" style="--f:#FFC542;--w:.560"></i></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </div>
+    <div class="c-galerie">
+      <article class="c-tafel" style="--i:0">
+        <div class="c-tafel-innen">
+          <div class="c-fenster"><img src="media/coach/woche.webp" alt="" width="860" height="1290" loading="lazy">
+            <div class="c-handy" aria-hidden="true" style="transform:rotate(-2.5deg)"><div class="c-glas"><div class="c-leiste"><svg width="1.9em" height="1.9em" viewBox="0 0 100 100" fill="none"><path d="M26 22 L54 50 L26 78" stroke="#0DF2A3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22 L78 50 L50 78" stroke="#E2E8F0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exelery Coach</span><span class="c-ki">KI</span></div><p class="c-blase" style="top:7em">Wie lief meine Woche?</p></div><img class="c-rahmen" src="media/coach/rahmen.webp" alt="" width="759" height="1504" loading="lazy"></div>
+            <i class="c-glanz"></i>
+          </div>
+          <div class="c-tafel-text"><p class="c-marke">Wochenauswertung</p><h3>Deine Woche. <b>In drei Punkten.</b></h3></div>
+          <div class="c-raus c-punkt" data-z="60" style="top:314px"><small>Gut lief</small>6 von 7 Tagen eingetragen</div>
+          <div class="c-raus c-punkt" data-z="80" style="top:395px"><small>Besser geht</small>Samstag 310 kcal über dem Ziel</div>
+          <div class="c-raus c-punkt" data-z="100" style="top:476px"><small>Dein Ziel</small>Samstag morgens planen</div>
+          <i class="c-abdunkeln"></i>
+        </div>
+      </article>
+      <article class="c-tafel" style="--i:1">
+        <div class="c-tafel-innen">
+          <div class="c-fenster"><img src="media/coach/training.webp" alt="" width="860" height="1290" loading="lazy">
+            <div class="c-handy" aria-hidden="true" style="transform:rotate(2.5deg)"><div class="c-glas"><div class="c-leiste"><svg width="1.9em" height="1.9em" viewBox="0 0 100 100" fill="none"><path d="M26 22 L54 50 L26 78" stroke="#0DF2A3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22 L78 50 L50 78" stroke="#E2E8F0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exelery Coach</span><span class="c-ki">KI</span></div><p class="c-blase" style="top:7em">Und wie läuft mein Training?</p></div><img class="c-rahmen" src="media/coach/rahmen.webp" alt="" width="759" height="1504" loading="lazy"></div>
+            <i class="c-glanz"></i>
+          </div>
+          <div class="c-tafel-text"><p class="c-marke">Training</p><h3>Beim nächsten Mal <b>72,5 kg.</b></h3></div>
+          <div class="c-raus c-punkt c-bank" data-z="60" style="top:216px"><img src="media/coach/bank.webp" alt="Bankdrücken, Brust hervorgehoben" width="720" height="655" loading="lazy"></div>
+          <div class="c-raus c-punkt" data-z="100" style="top:472px"><small>Bankdrücken</small>Zuletzt 4 × 8 mit 70 kg</div>
+          <i class="c-abdunkeln"></i>
+        </div>
+      </article>
+      <article class="c-tafel" style="--i:2">
+        <div class="c-tafel-innen">
+          <div class="c-fenster"><img src="media/coach/ehrlich.webp" alt="" width="860" height="1290" loading="lazy">
+            <div class="c-handy" aria-hidden="true" style="transform:rotate(-2.5deg)"><div class="c-glas"><div class="c-leiste"><svg width="1.9em" height="1.9em" viewBox="0 0 100 100" fill="none"><path d="M26 22 L54 50 L26 78" stroke="#0DF2A3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22 L78 50 L50 78" stroke="#E2E8F0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exelery Coach</span><span class="c-ki">KI</span></div></div><img class="c-rahmen" src="media/coach/rahmen.webp" alt="" width="759" height="1504" loading="lazy"></div>
+            <i class="c-glanz"></i>
+          </div>
+          <div class="c-tafel-text"><p class="c-marke">Ehrlich</p><h3>Weiß er’s nicht, <b>sagt er’s.</b></h3></div>
+          <p class="c-raus c-gespr ich" data-z="60" style="right:calc(50% - 150px);top:340px;margin:0">Wie hab ich heute geschlafen?</p>
+          <p class="c-raus c-gespr er" data-z="95" style="left:calc(50% - 150px);top:414px;margin:0">Dazu sehe ich nichts in deinen Einträgen. Ich rate nicht.</p>
+          <i class="c-abdunkeln"></i>
+        </div>
+      </article>
+    </div>
+    <div class="c-feld-ultra" data-c="feld">
+      <img class="c-feld-grund" src="media/coach/ultra-grund.webp" alt="" width="1536" height="1024" loading="lazy">
+      <div class="c-feld-text"><h3>Der Coach gehört <b>zu Exelery Ultra.</b></h3><p>Kurze Antworten mit deinen echten Zahlen.</p></div>
+      <div class="c-feld-karte"><img src="media/coach/wende/g/kf-07.webp" alt="" width="630" height="900" loading="lazy"><canvas data-c="feldkarte" aria-hidden="true"></canvas></div>
     </div>
   </section>
 
@@ -1216,82 +1220,6 @@
     onScroll();
   }
 
-  (function () {
-    var chat = document.getElementById('coachChat');
-    if (!chat) return;
-
-    var FRAGE = 'Ich hab heute nur 90 g Eiweiß geschafft. Ist das schlimm?';
-    var ANTWORT = 'Ein Tag unter dem Ziel ändert nichts. Entscheidend ist der '
-      + 'Schnitt über die Woche — und der liegt bei dir bei 142 g, also im Plan. '
-      + 'Wenn du magst, sehen wir uns die sieben Tage im Einzelnen an.';
-    var PILLEN = ['Zeig mir meine Woche', 'Was hat am meisten Eiweiß?',
-      'Pass mein Ziel an'];
-
-    var elFrage = chat.querySelector('[data-rolle="frage"] .tipp');
-    var elCursor = chat.querySelector('[data-rolle="frage"] .cursor');
-    var elDenkt = chat.querySelector('[data-rolle="denkt"]');
-    var elAntwort = chat.querySelector('[data-rolle="antwort"]');
-    var elAntwortText = elAntwort.querySelector('.tipp');
-    var elPillen = chat.querySelector('[data-rolle="pillen"]');
-
-    function pillenZeigen() {
-      elPillen.hidden = false;
-      for (var i = 0; i < PILLEN.length; i++) {
-        var p = document.createElement('span');
-        p.className = 'pille';
-        p.textContent = PILLEN[i];
-        p.style.animationDelay = (i * 0.12) + 's';
-        elPillen.appendChild(p);
-      }
-    }
-
-    if (reduceMotion) {
-      elFrage.textContent = FRAGE;
-      elAntwortText.textContent = ANTWORT;
-      elAntwort.hidden = false;
-      pillenZeigen();
-      return;
-    }
-
-    function tippen(ziel, text, tempo, fertig) {
-      var i = 0;
-      (function schritt() {
-        ziel.textContent = text.slice(0, ++i);
-        if (i < text.length) { setTimeout(schritt, tempo); } else { fertig(); }
-      })();
-    }
-
-    var gelaufen = false;
-    function los() {
-      if (gelaufen) return;
-      gelaufen = true;
-      tippen(elFrage, FRAGE, 34, function () {
-        elCursor.style.display = 'none';
-        setTimeout(function () {
-          elDenkt.hidden = false;
-          setTimeout(function () {
-            elDenkt.hidden = true;
-            elAntwort.hidden = false;
-            tippen(elAntwortText, ANTWORT, 17, function () {
-              setTimeout(pillenZeigen, 240);
-            });
-          }, 1150);
-        }, 380);
-      });
-    }
-
-    if ('IntersectionObserver' in window) {
-      var beo = new IntersectionObserver(function (eintraege) {
-        for (var i = 0; i < eintraege.length; i++) {
-          if (eintraege[i].isIntersecting) { los(); beo.disconnect(); }
-        }
-      }, { threshold: 0.45 });
-      beo.observe(chat);
-    } else {
-      los();
-    }
-  })();
-
   var shots = Array.prototype.slice.call(document.querySelectorAll('.shot-frame'));
   if (!reduceMotion && shots.length) {
     jobs.push(function () {
@@ -1382,5 +1310,6 @@
 })();
 </script>
 <script src="bildansicht.js" defer></script>
+<script src="coach.js" defer></script>
 </body>
 </html>
