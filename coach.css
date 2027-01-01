@@ -15,7 +15,7 @@
   font-size:clamp(52px,13vw,120px);line-height:.94;letter-spacing:-.045em;
 }
 .c-titel span{display:inline-block;}
-.c-unter{margin:.9em 0 0;font-family:var(--font-head);font-weight:700;font-size:clamp(21px,2vw,34px);line-height:1.2;letter-spacing:-.015em;color:var(--text);}
+.c-unter{margin:.9em 0 0;font-family:var(--font-head);font-weight:800;font-size:clamp(24px,2.7vw,58px);line-height:1.2;letter-spacing:-.02em;color:var(--text);}
 .c-unter b{font-weight:800;color:#5EC8FF;}
 .c-wende{display:none;}
 .c-saetze{position:relative;display:flex;flex-direction:column;gap:20px;text-align:center;}
