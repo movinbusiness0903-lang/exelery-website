@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exelery laden</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0F17">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var laden = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.exelery.app' : /iPhone|iPod/i.test(ua) ? '' : '';
+  window.location.replace(laden || '/');
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0B0F17;color:#F8FAFC;font:17px/1.5 system-ui,sans-serif}a{color:#0DF2A3}</style>
+</head>
+<body>
+<p>Exelery öffnet sich …</p>
+<a href="https://play.google.com/store/apps/details?id=com.exelery.app">Google Play</a>
+</body>
+</html>

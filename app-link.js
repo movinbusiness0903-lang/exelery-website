@@ -1,5 +1,5 @@
 (function () {
-  var STORE = { ios: '', android: '' };
+  var STORE = { ios: '', android: 'https://play.google.com/store/apps/details?id=com.exelery.app' };
 
   var ua = typeof navigator !== 'undefined' && navigator.userAgent ? navigator.userAgent : '';
   var store = /Android/i.test(ua) ? STORE.android : /iPhone|iPad|iPod/i.test(ua) ? STORE.ios : '';

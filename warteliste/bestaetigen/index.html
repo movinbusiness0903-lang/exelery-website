@@ -112,7 +112,7 @@
     <section>
       <h2>Das bekommst du</h2>
       <ul>
-        <li><i><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.6 6.4 12 13 4.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b id="gutPro">Exelery Pro gratis</b><span id="gutProDauer">zum Start</span></div></li>
+        <li><i><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.6 6.4 12 13 4.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b id="gutPro">Exelery Pro gratis</b><span id="gutProDauer">ab deiner Anmeldung in der App</span></div></li>
         <li><i><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.6 6.4 12 13 4.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Abzeichen „Day One“</b></div></li>
       </ul>
     </section>
@@ -120,7 +120,7 @@
     <section>
       <h2>So geht es weiter</h2>
       <ol>
-        <li><i>1</i><div><b>Wir schreiben dir</b><span>sobald Exelery startet</span></div></li>
+        <li><i>1</i><div><b>Exelery laden</b><span>bei Google Play</span></div></li>
         <li><i>2</i><div><b>Registriere dich in der App</b><span>mit derselben E-Mail-Adresse</span></div></li>
         <li><i>3</i><div><b>Fertig</b><span>Exelery erkennt dich, du musst nichts noch einmal bestätigen</span></div></li>
       </ol>
@@ -131,18 +131,18 @@
       <p class="code-wert" id="codeWert"></p>
       <dl>
         <div><dt>Wann</dt><dd>Nur, wenn du dich mit einer anderen Adresse anmeldest, zum Beispiel über Apple mit „E-Mail verbergen“</dd></div>
-        <div><dt>Wo</dt><dd>In der App unter Profil → Code von der Warteliste einlösen</dd></div>
+        <div><dt>Wo</dt><dd>In der App im Profil unter „Pro geschenkt“ bei „Code der Warteliste“</dd></div>
         <div><dt>Tipp</dt><dd>Mach dir einen Screenshot</dd></div>
       </dl>
     </div>
-    <a class="knopf" href="/">Zurück zu exelery.de</a>
+    <a class="knopf" href="/laden/">Exelery laden</a>
   </div>
 
   <div id="unbekannt" class="verborgen">
     <h1>Dieser Link passt zu keinem Eintrag.</h1>
     <p>Vielleicht wurde er beim Kopieren abgeschnitten. Öffne den Link am besten
-       direkt aus der Mail – oder trag dich einfach noch einmal ein.</p>
-    <a class="knopf" href="/#warteliste">Zur Warteliste</a>
+       direkt aus der Mail.</p>
+    <a class="knopf" href="/">Zu exelery.de</a>
   </div>
 
   <div id="fehler" class="verborgen">
@@ -199,7 +199,7 @@
       } else {
         var m = typeof r.d.monate === 'number' && r.d.monate > 0 ? r.d.monate : 2;
         pro.textContent = m + (m === 1 ? ' Monat' : ' Monate') + ' Exelery Pro gratis';
-        dauer.textContent = 'zum Start, ab deiner Anmeldung in der App';
+        dauer.textContent = 'ab deiner Anmeldung in der App';
       }
       if (typeof r.d.code === 'string' && r.d.code) {
         document.getElementById('codeWert').textContent = r.d.code;

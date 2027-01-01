@@ -2,16 +2,16 @@
 
 > Exelery ist eine Fitness-App für iPhone und Android, die Ernährung, Training und Motivation in einer Anwendung zusammenbringt. Mahlzeiten werden per Foto, per Text, per Spracheingabe oder über den Barcode erfasst. Der Trainingsplan liegt auf den Wochentagen, das Logbuch kennt jedes Gewicht. Serien, Ziele und Abzeichen helfen beim Dranbleiben. Die App ist auf Deutsch und Englisch verfügbar und wird von der Exelery GbR aus Deutschland entwickelt.
 
-Exelery ist zurzeit in der geschlossenen Testphase. Wer sich auf der Warteliste einträgt, bekommt zum Start eine Nachricht. Die ersten 30 bestätigten Anmeldungen erhalten Exelery Pro dauerhaft, alle weiteren zwei Monate.
+Exelery gibt es seit dem 1. Januar 2027 bei Google Play. Die Fassung für das iPhone folgt. Die App ist kostenlos, nach den drei Quizzen gibt es 7 Tage Exelery Pro gratis.
 
-Kostenlos bleibt alles, was die Gewohnheit baut: Mahlzeiten eintragen, Gewicht verfolgen, Trainings-Logbuch, Serien und Abzeichen. Kostenpflichtig (Exelery Pro) ist, was bei jeder Nutzung Rechenkosten verursacht: die Kalorien-Schätzung per Foto, KI-erstellte Ernährungs- und Trainingspläne, Rezepte, die Einkaufsliste und der Wochen-Coach. Der Preis steht noch nicht fest.
+Kostenlos bleibt alles, was die Gewohnheit baut: Mahlzeiten eintragen, Gewicht verfolgen, Trainings-Logbuch, Serien und Abzeichen. Kostenpflichtig (Exelery Pro) ist, was bei jeder Nutzung Rechenkosten verursacht: die Kalorien-Schätzung per Foto, KI-erstellte Ernährungs- und Trainingspläne, Rezepte, die Einkaufsliste und der Wochen-Coach. Was Pro und Ultra danach kosten, siehst du in der App, bevor du etwas kaufst.
 
 Gesundheitsdaten liegen auf Servern in der Europäischen Union, werden nicht verkauft und nur mit ausdrücklicher Einwilligung verarbeitet. Das Konto lässt sich direkt in der App löschen.
 
 ## Seiten
 
-- [Startseite](https://exelery.de/): Überblick über Ernährung, Training, Motivation und den KI-Coach, Warteliste
-- [Häufige Fragen](https://exelery.de/faq/): Start, Preise, Gründerplätze, Geräte, Genauigkeit der Foto-Schätzung, Datenschutz
+- [Startseite](https://exelery.de/): Überblick über Ernährung, Training, Motivation und den KI-Coach, Links zu den Stores
+- [Häufige Fragen](https://exelery.de/faq/): Stores, Kosten, Geräte, Genauigkeit der Foto-Schätzung, Datenschutz
 - [Ratgeber](https://exelery.de/ratgeber/): Nährwert-Tabellen aus der App-Datenbank
 - [Kalorientabelle](https://exelery.de/ratgeber/kalorientabelle/): Kalorien, Eiweiß, Kohlenhydrate, Fett und Ballaststoffe je 100 g für rund 290 Grundnahrungsmittel
 - [Eiweißreiche Lebensmittel](https://exelery.de/ratgeber/eiweissreiche-lebensmittel/): die eiweißreichsten Lebensmittel je 100 g und je 100 kcal, pflanzliche Quellen

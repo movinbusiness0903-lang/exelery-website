@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Exelery – Dein Ziel. Deine Reise. Dein Erfolg.</title>
-<meta name="description" content="Die Fitness-App, die mitdenkt: KI-Ernährungs-Tracking, Trainingspläne, Wearable-Anbindung und Motivation. Jetzt eintragen und Gründer-Vorteil sichern.">
+<meta name="description" content="Die Fitness-App, die mitdenkt: KI-Ernährungs-Tracking, Trainingspläne, Wearable-Anbindung und Motivation. Jetzt kostenlos laden, für Android.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0B0F17">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -196,16 +196,17 @@
   }
   .hero-text{min-width:0;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
-  .hero-abz{
-    display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;
-    padding:7px 14px 7px 11px;border-radius:999px;
-    background:rgba(13,242,163,.12);border:1px solid rgba(13,242,163,.38);
-    color:#CFFFEF;font-weight:700;font-size:.9em;
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    opacity:0;animation:fadeUp .7s ease forwards .3s;
-  }
-  .hero-abz[hidden]{display:none;}
-  .hero-abz i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(13,242,163,.22);}
+  .store-knopf{--h:clamp(46px,4.6vw,58px);display:block;flex:none;border-radius:9px;transition:transform .2s ease;}
+  .store-knopf:hover{transform:translateY(-2px);}
+  .store-knopf:focus-visible{outline:3px solid var(--mint-soft);outline-offset:3px;}
+  .store-knopf.wink{animation:wink .55s ease .3s;}
+  .store-knopf img{display:block;width:auto;height:var(--h);}
+  .store-knopf.google img{height:calc(var(--h) * 1.302);margin:calc(var(--h) * -.151) 0;}
+  @keyframes wink{45%{transform:scale(1.06);}}
+  .store-folgt-platz{--h:clamp(46px,4.6vw,58px);position:relative;display:block;flex:none;}
+  .store-folgt-platz img{display:block;width:auto;height:var(--h);opacity:.4;}
+  .store-folgt-platz.google img{height:calc(var(--h) * 1.302);margin:calc(var(--h) * -.151) 0;}
+  .store-folgt{position:absolute;top:100%;left:0;right:0;margin-top:4px;color:#fff;font-size:14px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;}
   .hero-titel{margin:0;font-size:1rem;font-weight:800;line-height:1.04;letter-spacing:-.032em;text-shadow:0 2px 20px rgba(11,15,23,.75);}
   .hero-z1{
     display:block;white-space:nowrap;color:var(--text);
@@ -214,7 +215,7 @@
   }
   .hero-z2{display:block;font-size:clamp(2.4em,6vw,4.7em);padding-bottom:.16em;margin-bottom:-.1em;opacity:0;animation:fadeUp .7s ease forwards .6s;}
   .subline{max-width:27em;margin:20px 0 0;color:rgba(248,250,252,.92);font-size:var(--vorspann);line-height:var(--vorspann-zh);text-wrap:pretty;opacity:0;animation:fadeUp .7s ease forwards .8s;text-shadow:0 1px 16px rgba(11,15,23,.9),0 1px 3px rgba(11,15,23,.8);}
-  .hero-knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;opacity:0;animation:fadeUp .7s ease forwards .95s;}
+  .hero-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px;opacity:0;animation:fadeUp .7s ease forwards .95s;}
   .hero-zweit{
     display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;
     border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(11,15,23,.35);
@@ -561,7 +562,10 @@
     header.nav.kompakt{gap:16px;padding:4px 4px 4px 14px;}
     .nav-links{gap:14px;font-size:.84em;}
     .chapter-bg{min-height:60vh;}
-    .hero-knoepfe{display:none;}
+    .hero-titel{margin-top:10px;}
+    .hero-knoepfe{flex-wrap:nowrap;gap:10px;margin-top:8px;margin-bottom:clamp(8px,calc(17vw - 46px),32px);}
+    .store-knopf{--h:clamp(40px,11.6vw,48px);}
+    .store-folgt-platz{--h:clamp(40px,11.6vw,48px);}
     .hero-handy-platz{width:min(250px,64vw,calc((100lvh - 364px) * var(--geraet-verh)));}
     .phone-sticky{height:100vh;height:100lvh;align-items:flex-start;padding-top:68px;box-sizing:border-box;}
     .phone-inner{gap:14px;}
@@ -610,7 +614,7 @@
     <span>EXELERY</span>
   </a>
   <nav class="nav-links">
-    <a class="nav-cta" href="#warteliste">Früher Zugang</a>
+    <a class="nav-cta" href="#top">App laden</a>
   </nav>
 </header>
 
@@ -626,12 +630,11 @@
       <div class="hero-content" id="heroContent">
         <div class="hero-raster">
           <div class="hero-text" id="heroText">
-            <p class="hero-abz" data-hero-plaetze aria-live="polite" hidden><i aria-hidden="true"></i><span></span></p>
             <h1 class="hero-titel"><span class="hero-z1">Dein Ziel. Deine Reise.</span> <span class="hero-z2 mint-text">Dein Erfolg.</span></h1>
             <p class="subline">Die Fitness-App, die mitdenkt: Training, Ernährung und Motivation – in einem.</p>
             <div class="hero-knoepfe">
-              <a class="hero-cta gross" href="#warteliste">Früher Zugang</a>
-              <a class="hero-zweit" href="#app">Die App ansehen</a>
+              <span class="store-folgt-platz apple"><img src="media/laden/app-store.svg" alt="" width="168" height="56"><span class="store-folgt">iPhone folgt</span></span>
+              <a class="store-knopf google" href="https://play.google.com/store/apps/details?id=com.exelery.app"><img src="media/laden/google-play.png" alt="Jetzt bei Google Play" width="188" height="73"></a>
             </div>
           </div>
           <div class="hero-handy-platz" id="heroHandyPlatz">
@@ -830,28 +833,6 @@
     </div>
   </section>
 
-  <section class="waitlist" id="warteliste">
-    <div class="glow" aria-hidden="true"></div>
-    <div class="waitlist-inner">
-      <span class="badge-visual reveal">
-        <img src="media/web/dayone-abzeichen.webp"
-             alt="Das Day-One-Abzeichen: ein blauer Brillant mit einer Eins" width="128" height="128">
-      </span>
-      <h2 class="reveal">Sei Day&nbsp;One.</h2>
-      <p class="wl-sub reveal" data-wl-sub>Exelery startet bald. Wer sich jetzt einträgt, bekommt zum Start <b>2&nbsp;Monate Exelery&nbsp;Pro gratis</b> – und das Abzeichen <b>„Day&nbsp;One“</b>. Das bleibt. Für immer in deinem Profil.</p>
-      <p class="wl-plaetze" data-wl-plaetze aria-live="polite" hidden></p>
-      <div class="reveal">
-        <form class="wl-form" data-wl-form novalidate>
-          <label class="wl-hp" aria-hidden="true">Nicht ausfüllen<input type="text" name="firma" tabindex="-1" autocomplete="off"></label>
-          <input type="email" name="email" required placeholder="deine@email.de" aria-label="E-Mail-Adresse für die Warteliste" autocomplete="email" inputmode="email">
-          <button type="submit">Day-One-Platz sichern</button>
-        </form>
-        <p class="wl-msg" data-wl-msg aria-live="polite"></p>
-        <p class="wl-note">Eine Mail zum Bestätigen, eine zum Start – kein Newsletter. Details in der <a href="datenschutz/">Datenschutzerklärung</a>.</p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer>
@@ -887,71 +868,6 @@
   'use strict';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow = window.matchMedia('(max-width: 900px)').matches;
-
-  var SUPA_URL = 'https://jedsuqylwgbyuuvyypdm.supabase.co';
-  var SUPA_KEY = 'sb_publishable_SHls8JQwn6HWvP4r7tIRIA_VF370pMa';
-
-  var KANAELE = ['instagram', 'tiktok', 'x', 'facebook', 'youtube', 'reddit', 'flyer'];
-  var HERKUNFT = (function () {
-    try {
-      var roh = new URLSearchParams(window.location.search).get('utm_source');
-      if (!roh) { return 'website'; }
-      roh = roh.trim().toLowerCase();
-      return KANAELE.indexOf(roh) === -1 ? 'website' : roh;
-    } catch (e) {
-      return 'website';
-    }
-  })();
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-wl-form]'), function (form) {
-    var msg = form.parentElement.querySelector('[data-wl-msg]');
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var hp = form.querySelector('input[name=firma]');
-      if (hp && hp.value) { return; }
-      var input = form.querySelector('input[type=email]');
-      var email = (input.value || '').trim().toLowerCase();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-        show(msg, 'err', 'Bitte gib eine gültige E-Mail-Adresse ein.');
-        return;
-      }
-      var btn = form.querySelector('button');
-      btn.disabled = true;
-      fetch(SUPA_URL + '/functions/v1/warteliste', {
-        method: 'POST',
-        headers: {
-          'apikey': SUPA_KEY,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ aktion: 'eintragen', email: email, source: HERKUNFT, firma: hp ? hp.value : '' })
-      }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, d: d }; });
-      }).then(function (r) {
-        var s = r.d && r.d.status;
-        if (r.ok && s === 'mail_gesendet') {
-          show(msg, 'ok', 'Fast geschafft: Schau in dein Postfach und klick auf den Link in unserer Mail. Erst dann ist dein Platz sicher. Keine Mail da? Schau auch im Spam-Ordner.');
-          form.reset();
-        } else if (r.ok && s === 'mail_folgt') {
-          show(msg, 'ok', 'Du bist eingetragen. Die Mail zum Bestätigen kommt in Kürze – klick dann einmal auf den Link darin.');
-          form.reset();
-        } else if (r.ok && s === 'schon_bestaetigt') {
-          show(msg, 'ok', 'Diese Adresse ist schon bestätigt – du bist längst dabei.');
-        } else if (s === 'ungueltig') {
-          show(msg, 'err', 'Bitte gib eine gültige E-Mail-Adresse ein.');
-        } else {
-          show(msg, 'err', 'Das hat gerade nicht geklappt. Versuch es in ein paar Minuten noch einmal.');
-        }
-      }).catch(function () {
-        show(msg, 'err', 'Keine Verbindung. Prüf dein Internet und versuch es noch einmal.');
-      }).then(function () { btn.disabled = false; });
-    });
-  });
-  function show(el, cls, text) {
-    if (!el) return;
-    el.className = 'wl-msg ' + cls;
-    el.textContent = text;
-  }
-
 
   (function () {
     var abgebrochen = false;
@@ -1035,7 +951,7 @@
     var vomLinkZurueck = ankunft === 'back_forward' && stand().weg === 1;
     var sprungBeimLaden = false;
 
-    ['warteliste', 'app'].forEach(function (id) {
+    ['app'].forEach(function (id) {
       var ziel = document.getElementById(id);
       if (!ziel) return;
       Array.prototype.forEach.call(document.querySelectorAll('a[href="#' + id + '"]'), function (a) {
@@ -1450,44 +1366,19 @@
 })();
 </script>
 
-<script id="gruender-zaehler">
+<script>
 (function () {
-  'use strict';
-  var SUPA_URL = 'https://jedsuqylwgbyuuvyypdm.supabase.co';
-  var SUPA_KEY = 'sb_publishable_SHls8JQwn6HWvP4r7tIRIA_VF370pMa';
-  var sub = document.querySelector('[data-wl-sub]');
-  var zeile = document.querySelector('[data-wl-plaetze]');
-  var hinweis = document.querySelector('[data-hero-plaetze]');
-  if (!window.fetch || !(sub || zeile || hinweis)) return;
-  fetch(SUPA_URL + '/functions/v1/warteliste', {
-    method: 'POST',
-    headers: { 'apikey': SUPA_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ aktion: 'stand' })
-  }).then(function (res) {
-    return res.ok ? res.json() : null;
-  }).then(function (d) {
-    if (!d || d.gruenderAktiv !== true) return;
-    var frei = Math.floor(Number(d.frei));
-    var plaetze = Math.floor(Number(d.plaetze));
-    var monate = Math.floor(Number(d.monate));
-    if (!(frei > 0) || !(plaetze > 0) || frei > plaetze) return;
-    if (!(monate > 0)) monate = 2;
-    if (sub) {
-      sub.innerHTML = 'Die ersten <b>' + plaetze + ' bestätigten Anmeldungen</b> bekommen '
-        + '<b>Exelery&nbsp;Pro für immer</b> – solange es Exelery gibt. Alle danach bekommen '
-        + '<b>' + monate + '&nbsp;Monate Pro gratis</b>. Und jeder das Abzeichen <b>„Day&nbsp;One“</b>.';
-    }
-    if (zeile) {
-      zeile.innerHTML = 'Noch <b>' + frei + '</b> von ' + plaetze + ' Gründerplätzen frei'
-        + ' · <a href="faq/#gruender">Bedingungen</a>';
-      zeile.hidden = false;
-    }
-    if (hinweis) {
-      var text = hinweis.querySelector('span');
-      if (text) text.innerHTML = 'Noch <b>' + frei + '</b> von ' + plaetze + ' Gründerplätzen';
-      hinweis.hidden = false;
-    }
-  }).catch(function () {  });
+  var knopf = document.querySelector('.nav-cta');
+  var ua = navigator.userAgent || '';
+  var laden = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.exelery.app' : /iPhone|iPod/i.test(ua) ? '' : '';
+  if (laden) { knopf.setAttribute('href', laden); return; }
+  knopf.addEventListener('click', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.store-knopf'), function (k) {
+      k.classList.remove('wink');
+      void k.offsetWidth;
+      k.classList.add('wink');
+    });
+  });
 })();
 </script>
 <script src="bildansicht.js" defer></script>
